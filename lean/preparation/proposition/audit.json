@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One setting and one outcome are allowed separately. With a sole outcome, all deterministic responses give the same behavior and the local polytope has dimension zero.",
+      "clause": "finite-bell-scenarios",
+      "conclusion": "Each permitted finite scenario is subject to the representative question, including more than two parties and counts beyond the paper’s tested range.",
+      "definitions": "An event is a pair of setting and outcome tuples. Both tuples are indexed by the same finite set of parties and use zero-based finite labels.",
+      "dependencies": "Section Two A supplies the label convention and Section Three A extends party symmetry to arbitrary finite numbers of parties.",
+      "hypotheses": "At least two parties and positive setting and outcome counts ensure that the quantified objects are Bell scenarios with local measurements.",
+      "nonvacuity": "The two-party, two-setting, two-outcome CHSH example exhibits a scenario with a symmetric facet to which the question applies.",
+      "quantifiers": "The proposition universally quantifies the number of parties, settings per party and outcomes per setting before introducing any table.",
+      "scope_and_credit": "Section Eight asks about all Bell scenarios within the paper’s setting of tests with matching numbers of settings and outcomes across parties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a single outcome all the deterministic tables coincide. With a single setting a deterministic response still independently selects an outcome for each party.",
+      "clause": "local-deterministic-tables",
+      "conclusion": "The affine evaluation in the manuscript is the Lean linear evaluation less the stated bound. Inequalities on the generating tables extend to their convex hull.",
+      "definitions": "A point of the deterministic table has value one precisely when each outcome is selected by its party’s response to its own setting. All other entries have value zero.",
+      "dependencies": "The deterministic expansion and real Bell evaluation come from Section Two A, equations one and five and their explanatory text.",
+      "hypotheses": "The response is arbitrary at each party but uses only that party’s setting. The real coefficient table and the scalar bound specify an affine inequality.",
+      "nonvacuity": "Every positive outcome count permits constant deterministic responses. In a binary outcome scenario, selecting different constant outcomes gives distinct tables.",
+      "quantifiers": "Every assignment of local response functions indexes a deterministic table, and each evaluation sums over every pair of global setting and outcome tuples.",
+      "scope_and_credit": "The multipartite product applies the finite local deterministic model of Hsu and coauthors to each party of the general question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the local polytope has dimension zero, codimension one fails. An unattained bound fails nonemptiness, and an inequality tight on the whole polytope fails codimension one.",
+      "clause": "facet-support-and-dimension",
+      "conclusion": "Adding one to the affine dimension of the tight set gives exactly the affine dimension of the local deterministic hull, which expresses codimension one.",
+      "definitions": "Affine dimension is the real dimension of the span of pairwise differences. The tight vertices generate the equality face because convex combinations are tight only if all positively weighted vertices are tight.",
+      "dependencies": "Section Two A identifies the local polytope as the hull of finitely many deterministic strategies. Section Eight restricts the question to facet-defining inequalities.",
+      "hypotheses": "The Bell evaluation is bounded above on all deterministic tables, and at least one attains the bound. These are the valid inequality and nonempty equality face conditions.",
+      "nonvacuity": "The standard CHSH inequality gives a valid example with a proper nonempty codimension one equality face, as recalled on page five.",
+      "quantifiers": "For each coefficient table and bound, the supporting condition is checked on all deterministic tables. The dimension condition concerns the entire set of tight deterministic tables.",
+      "scope_and_credit": "The face definition implements the ordinary affine codimension used by the paper, even when the polytope is embedded in a larger space of tables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity relabelings and unit scale are available at every scenario, and a singleton setting or outcome set simply contributes a trivial permutation.",
+      "clause": "equivalence-and-labels",
+      "conclusion": "Equality of the two affine expressions on the generators is equivalent to equality with the same factor on the entire local affine hull. It includes the permitted normalization and no-signaling rewritings.",
+      "definitions": "The Lean formula compares both affine evaluations on the relabeled table by precomposing event coordinates. This is the relabeling action evaluated on deterministic generators.",
+      "dependencies": "Section Eight starts by listing label changes, normalization and no-signaling degeneracies. Section Seven B explicitly uses a one-party setting change.",
+      "hypotheses": "All relabelings are bijective. The scale is strictly positive, so the side of the bound corresponding to satisfaction is preserved.",
+      "nonvacuity": "Switching the setting labels of one party in the binary CHSH example gives the particular nonidentity relabeling used in equations fifty-nine through sixty-one.",
+      "quantifiers": "For each pair of representatives, there must exist a party relabeling, a setting permutation for each party, an outcome permutation for each party and setting, and one positive scalar. Agreement is universal over responses.",
+      "scope_and_credit": "The positive scalar encodes the same oriented supporting inequality, and the paper’s different forms are represented as equivalent affine Bell expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there are two parties the swap is the only nonidentity party permutation. With more parties every permutation is checked.",
+      "clause": "party-permutation-symmetry",
+      "conclusion": "The conclusion requires the chosen coefficient table to fail invariance, while allowing correlations from any quantum realization whose resulting table is invariant.",
+      "definitions": "The same permutation is applied simultaneously to setting and outcome coordinates. The predicate is shared by coefficient tables and behavior tables.",
+      "dependencies": "Definitions One and Two state the bipartite correlation and coefficient notions, and page five explicitly generalizes to all party permutations.",
+      "hypotheses": "The hypothesis is full invariance of the starting facet representation, and the eventual validity test is limited to fully invariant quantum correlation tables.",
+      "nonvacuity": "The usual symmetric CHSH coefficient table and its one-party relabeling provide concrete invariant and asymmetric tables in the same equivalence class.",
+      "quantifiers": "Full invariance is a universal equality over party permutations and events. Asymmetry of the new coefficient table means some one of those equalities fails.",
+      "scope_and_credit": "Definition Three describes symmetric realizations. The open question in Section Eight names symmetric correlations and the target accordingly applies invariance to the output table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common dimension ranges over all positive natural numbers. Unequal finite local dimensions fit by embedding each space into a common one, extending the state by zero and assigning each local complement to a chosen outcome.",
+      "clause": "finite-dimensional-quantum-correlations",
+      "conclusion": "The real part in Lean gives the real Born probability because the trace of a product of these Hermitian matrices is real. The outcome and setting indices retain their order.",
+      "definitions": "Gram factorizations express positive semidefiniteness. The diagonal sum imposes unit trace. The two index sums give the trace of the state times the tensor product of local effects, with reversed matrix indices on the effects.",
+      "dependencies": "Section Two A states the Born trace and the positive operator valued measurement conditions. Their tensor product form extends over all parties as in the paper’s multipartite discussion.",
+      "hypotheses": "The state has trace one and the effects sum to the identity for each party and setting. Each effect and the state has a positive semidefinite Gram form.",
+      "nonvacuity": "Dimension one already represents deterministic local tables, including a symmetric constant outcome response. The target also permits entangled states and arbitrary finite local measurements.",
+      "quantifiers": "For each quantum table there exists a positive common finite local dimension, a state, and a family of local effects. The Born identity holds at every event.",
+      "scope_and_credit": "The original question drops the dimension cap. Symmetry of the resulting correlation is separate from the selection of the density matrix and local measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any local facet in the eligible class must meet the same statement, with no upper cutoff on party count or finite local dimension. Cases without an eligible facet yield no instance.",
+      "clause": "representative-existence-and-uniform-bound",
+      "conclusion": "The question asks for one representative that every symmetric quantum correlation satisfies. Strict violation would lie above its local bound, so equality is included in the conclusion.",
+      "definitions": "The existence claim uses affine Bell equivalence, and the displayed nonpositive affine evaluation means that the linear value is at most the bound of the chosen table.",
+      "dependencies": "Section Eight page twelve gives the observed finite range and expressly asks for all Bell scenarios. Section Seven B supplies the CHSH example and the strict violation direction.",
+      "hypotheses": "The antecedents require a valid facet and invariant coefficients. Each behavior tested by the resulting inequality is quantum and invariant under all party permutations.",
+      "nonvacuity": "The relabeled CHSH example proves that the conditions can all be met for a concrete facet, and distinguishes that example from the open universal claim.",
+      "quantifiers": "For every facet representation satisfying symmetry, there exists an equivalent asymmetric table and its bound, selected before quantifying over all invariant quantum behaviors.",
+      "scope_and_credit": "The scope takes the facet class from the opening of Section Eight and the all-scenario quantifier from its right column. The authors credit observed small cases and one explicit CHSH argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "184ad907bcd20883b8406ec004d466902d64d266a7efdbb95d4a1cdd6064677d",
+  "repository": "lean4human/L4H-20261211-205748-2C10-AsymmetricRepresentativesOfSymmetricBellFacets",
+  "reviewer_operation": "site-review-Qj-5LDKBO_Ji-3Za4oNnYxa4O406uSbzy4Wvy_HEHgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions retain the full generalization asked on page twelve. Every eligible finite scenario and symmetric facet is quantified, the relabeling freedoms preserve the affine inequality on the local affine hull, and one asymmetric representative must satisfy its local bound on all invariant quantum correlations over arbitrary finite local dimensions. The frozen target expresses the positive answer to the question, so a proof or a disproof can address the same proposition. Equations fifty-nine through sixty-one establish the CHSH example. The finite families quoted in the conclusion give the reported observations that motivate the general question.",
+  "source_digest": "bdaa0d859a474189a3e1707b8488ebbd667fb6eb96025e4d82ec8db03d8eac9a",
+  "target_id": "proposition"
+}
