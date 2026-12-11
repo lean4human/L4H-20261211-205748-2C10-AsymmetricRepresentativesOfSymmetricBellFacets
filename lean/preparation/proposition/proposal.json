@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite Bell scenario $(N,m,n)$ with $N\\ge 2$ parties, $m\\ge 1$ settings per party and $n\\ge 1$ outcomes per setting,",
+      "id": "finite-bell-scenarios",
+      "lean_fragment": "  ∀ (parties settings outcomes : ℕ), 2 ≤ parties → 0 < settings → 0 < outcomes →\n    let Event := (Fin parties → Fin settings) × (Fin parties → Fin outcomes)\n    let Table := Event → ℝ\n    let Response := Fin parties → Fin settings → Fin outcomes",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coefficient table $\\beta$ and its bound $b$ specify $B_{\\beta,b}(P)=\\sum_{x,a}\\beta(x,a)P(a\\mid x)-b$. The Bell polytope is the convex hull of the deterministic tables $D_f(a\\mid x)=\\prod_{i=1}^{N}\\mathbf{1}_{a_i=f_i(x_i)}$, where each $f_i\\colon[m]\\to[n]$ is arbitrary.",
+      "id": "local-deterministic-tables",
+      "lean_fragment": "    let Response := Fin parties → Fin settings → Fin outcomes\n    let deterministic := fun (response : Response) (e : Event) =>\n      Finset.univ.prod fun i : Fin parties =>\n        if response i (e.1 i) = e.2 i then (1 : ℝ) else 0\n    let evaluate := fun (coefficients behavior : Table) =>\n      Finset.univ.sum fun e : Event => coefficients e * behavior e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A valid inequality defines a facet if its equality face is nonempty and has codimension one in the affine hull of the polytope.",
+      "id": "facet-support-and-dimension",
+      "lean_fragment": "    let affineDimension := fun (points : Set Table) =>\n      Module.finrank ℝ\n        (Submodule.span ℝ {difference : Table |\n          ∃ p ∈ points, ∃ q ∈ points, difference = p - q})\n    let facet := fun (coefficients : Table) (bound : ℝ) =>\n      let vertices : Set Table := Set.range deterministic\n      let tight : Set Table := {p ∈ vertices | evaluate coefficients p = bound}\n      (∀ p ∈ vertices, evaluate coefficients p ≤ bound) ∧\n        tight.Nonempty ∧ affineDimension tight + 1 = affineDimension vertices",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Representatives may relabel parties, settings independently at each party, and outcomes independently at each party and setting. After such a relabeling, their affine Bell expressions must agree up to a positive factor on the affine hull of the local polytope. Agreement there can be checked on every deterministic table and includes rewritings by normalization and no-signaling identities.",
+      "id": "equivalence-and-labels",
+      "lean_fragment": "    let equivalent := fun (coefficients : Table) (bound : ℝ)\n        (other : Table) (otherBound : ℝ) =>\n      ∃ (permutation : Equiv.Perm (Fin parties))\n        (inputLabels : Fin parties → Equiv.Perm (Fin settings))\n        (outputLabels : Fin parties → Fin settings → Equiv.Perm (Fin outcomes))\n        (scale : ℝ),\n        0 < scale ∧ ∀ response : Response,\n          evaluate other (deterministic response) - otherBound =\n            scale * (evaluate coefficients (fun e =>\n              deterministic response\n                ((fun i => inputLabels i (e.1 (permutation i))),\n                 (fun i => outputLabels i (e.1 (permutation i)) (e.2 (permutation i))))) - bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A table is fully party-permutation-invariant if all simultaneous permutations of the party coordinates of $x$ and $a$ leave it unchanged. A coefficient table is asymmetric if some such permutation changes it.",
+      "id": "party-permutation-symmetry",
+      "lean_fragment": "    let invariant := fun (table : Table) =>\n      ∀ (permutation : Equiv.Perm (Fin parties)) (e : Event),\n        table ((fun i => e.1 (permutation i)), (fun i => e.2 (permutation i))) = table e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum correlation has the form $P(a\\mid x)=\\operatorname{tr}\\!\\left(\\rho\\bigotimes_{i=1}^{N}M^{(i)}_{a_i\\mid x_i}\\right)$. Here $\\rho$ is a positive semidefinite trace-one state on a tensor product of finite-dimensional complex Hilbert spaces, and the positive semidefinite operators $M^{(i)}_{a_i\\mid x_i}$ sum to the identity over outcomes for each party and setting. The invariance condition applies to $P$.",
+      "id": "finite-dimensional-quantum-correlations",
+      "lean_fragment": "    let quantum := fun (behavior : Table) =>\n      ∃ (d : ℕ) (state : Matrix (Fin parties → Fin d) (Fin parties → Fin d) ℂ)\n        (measurement : Fin parties → Fin settings → Fin outcomes → Matrix (Fin d) (Fin d) ℂ),\n        0 < d ∧\n          (∃ factor : Matrix (Fin parties → Fin d) (Fin parties → Fin d) ℂ,\n            state = factor.conjTranspose * factor) ∧\n          (Finset.univ.sum fun u : Fin parties → Fin d => state u u) = 1 ∧\n          (∀ i x a, ∃ factor : Matrix (Fin d) (Fin d) ℂ,\n            measurement i x a = factor.conjTranspose * factor) ∧\n          (∀ i x, (Finset.univ.sum fun a : Fin outcomes => measurement i x a) = 1) ∧\n          ∀ e : Event,\n            behavior e = Complex.re (Finset.univ.sum fun u : Fin parties → Fin d =>\n              Finset.univ.sum fun v : Fin parties → Fin d =>\n                state u v * Finset.univ.prod (fun i : Fin parties =>\n                  measurement i (e.1 i) (e.2 i) (v i) (u i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite Bell scenario $(N,m,n)$ with $N\\ge 2$ parties, $m\\ge 1$ settings per party and $n\\ge 1$ outcomes per setting, consider a facet of the local Bell polytope that admits a fully party-permutation-invariant coefficient table. Must that facet have an equivalent representative $B_{\\gamma,c}(P)\\le 0$ whose coefficient table is asymmetric and that satisfies\n$$\nB_{\\gamma,c}(P)\\le 0\n\\quad\\text{for every fully party-permutation-invariant quantum correlation }P?\n$$\nThe representative must be chosen for the facet and must work for all such correlations together, over all finite local Hilbert-space dimensions. Equivalently, start with any symmetric representative of a facet and ask for one asymmetric representative in its equivalence class with that same property.",
+      "id": "representative-existence-and-uniform-bound",
+      "lean_fragment": "    ∀ (coefficients : Table) (bound : ℝ), facet coefficients bound → invariant coefficients →\n      ∃ (other : Table) (otherBound : ℝ),\n        equivalent coefficients bound other otherBound ∧\n        ¬ invariant other ∧\n        ∀ behavior : Table, quantum behavior → invariant behavior →\n          evaluate other behavior ≤ otherBound",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17b8a26acd62869b8a39bfd538e2f316a2247e04",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies finite Bell scenarios, deterministic local tables, facet dimension, and equivalence under relabeling. It asks for one asymmetric representative of each eligible facet that is valid on every party permutation invariant quantum correlation.",
+      "credit": "Hsin-Yu Hsu, Gelo Noel M. Tabia, Kai-Siang Chen, Mu-En Liu, Tamás Vértesi, Nicolas Brunner, and Yeong-Cherng Liang pose the question in the conclusion of the fourth arXiv version. They report observations in small bipartite scenarios and establish the property for relabeled CHSH.",
+      "motivation": "An observed violation of a representative that every symmetric quantum correlation satisfies witnesses asymmetry in the observed correlation across all finite local dimensions. The paper asks when such a representative can be chosen for a Bell facet.",
+      "statement": "For every finite Bell scenario $(N,m,n)$ with $N\\ge 2$ parties, $m\\ge 1$ settings per party and $n\\ge 1$ outcomes per setting, consider a facet of the local Bell polytope that admits a fully party-permutation-invariant coefficient table. Must that facet have an equivalent representative $B_{\\gamma,c}(P)\\le 0$ whose coefficient table is asymmetric and that satisfies\n$$\nB_{\\gamma,c}(P)\\le 0\n\\quad\\text{for every fully party-permutation-invariant quantum correlation }P?\n$$\nThe representative must be chosen for the facet and must work for all such correlations together, over all finite local Hilbert-space dimensions. Equivalently, start with any symmetric representative of a facet and ask for one asymmetric representative in its equivalence class with that same property.",
+      "title": "Asymmetric representatives of symmetric Bell facets"
+    },
+    "zh": {
+      "contribution": "形式化明确有限贝尔场景、确定性局域关联表、面的维数和重标下的等价关系。每个具有对称表示的面须选取一个非对称表示，并由同一表示约束所有参与方置换不变的量子关联。",
+      "credit": "Hsin-Yu Hsu、Gelo Noel M. Tabia、Kai-Siang Chen、Mu-En Liu、Tamás Vértesi、Nicolas Brunner 和 Yeong-Cherng Liang 在 arXiv 第四版结论中提出这个问题。他们报告若干较小的两方场景中的观察，并证明重标后的 CHSH 特例。",
+      "motivation": "如果观测结果违反一条所有对称量子关联都满足的贝尔不等式，就能在局部维数任取有限值的情况下认证该关联具有非对称性。论文询问何时能为贝尔多面体的面选取这样的表示。",
+      "statement": "任取有限贝尔场景 $(N,m,n)$，其中参与方数 $N\\ge 2$，每方的设置数 $m\\ge 1$，每个设置的结果数 $n\\ge 1$。任取局域贝尔多面体的一个余维一的面，且该面具有一个在所有参与方置换下不变的系数表示。它是否总有一个等价表示 $B_{\\gamma,c}(P)\\le 0$，其系数表非对称，并且满足\n$$\nB_{\\gamma,c}(P)\\le 0\n\\qquad\\text{对所有在参与方置换下不变的量子关联 }P?\n$$\n同一表示须同时适用于所有此类关联，局部希尔伯特空间维数为任意有限值。等价地，从该面的任一对称表示出发，问其等价类中是否存在满足上述条件的非对称表示。",
+      "title": "贝尔多面体对称面的非对称表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205748-2C10-AsymmetricRepresentativesOfSymmetricBellFacets",
+  "review_scope": {
+    "boundary_cases": "The party count starts at two and both label sets must be nonempty. One outcome gives a zero-dimensional local polytope and no nonempty codimension one face. One setting is permitted by the finite scenario convention.",
+    "correspondence": {
+      "conclusion": "The facet admits an equivalent asymmetric representative valid at its local bound on every invariant finite-dimensional quantum correlation.",
+      "correspondence": "The target quantifies a facet-defining symmetric table and its bound, chooses an equivalent asymmetric table and bound, then applies the inequality to all eligible behaviors. The deterministic generators implement the local affine hull.",
+      "definitions": "Section Two A supplies local deterministic strategies, the Born rule and affine Bell bounds. Section Three A gives full party permutation invariance. Section Eight describes equivalent inequalities under relabeling, normalization, and no-signaling.",
+      "hypotheses": "The original inequality defines a nonempty codimension one equality face of the finite local Bell polytope and has an invariant coefficient table. Each tested behavior is a quantum correlation with full party permutation invariance.",
+      "reviewer": "site-review-Qj-5LDKBO_Ji-3Za4oNnYxa4O406uSbzy4Wvy_HEHgk",
+      "scope": "The question generalizes the small bipartite observations within the facet class admitting a symmetric representation. The nontrivial inequality in the surrounding discussion motivates the possible witness of asymmetry. The separately posed SATWAP question concerns attainment of a maximum for fixed measurements.",
+      "source_statement": "The right-column paragraph on page twelve of Section Eight asks if the observed existence of an asymmetric representation that symmetric quantum correlations cannot violate holds in all Bell scenarios. The opening of the section identifies facets admitting symmetric representations as the class under study."
+    },
+    "dependencies": "The correspondence depends on the cited definitions and the finite-dimensional meanings of affine span, positive semidefinite matrices and the Born trace. The frozen Lean target imports Mathlib.",
+    "domains": "Finite party, setting, and outcome indices label real tables. Quantum correlations use trace-one positive semidefinite complex states and local positive operator valued measurements in arbitrary finite dimensions.",
+    "nonvacuity": "The original and one-party relabeled CHSH inequalities provide concrete symmetric and asymmetric representatives. The paper shows that no symmetric correlation violates the relabeled inequality.",
+    "preparer": "site-publication-17b8a26acd62869b8a39bfd538e2f316a2247e04",
+    "reviewer": "site-review-Qj-5LDKBO_Ji-3Za4oNnYxa4O406uSbzy4Wvy_HEHgk",
+    "source_sha256": "bdaa0d859a474189a3e1707b8488ebbd667fb6eb96025e4d82ec8db03d8eac9a",
+    "target_digest": "09fc51f77705d903593d1fc5f3bd1db1f8b0eb306caab4948c6f9bffcdcfe069"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hsin-Yu Hsu",
+      "Gelo Noel M. Tabia",
+      "Kai-Siang Chen",
+      "Mu-En Liu",
+      "Tamás Vértesi",
+      "Nicolas Brunner",
+      "Yeong-Cherng Liang"
+    ],
+    "locator": "Section Eight, page twelve, right column, paragraph on fully device-independent witnesses for asymmetry.",
+    "path": "README.md",
+    "prior_credit": "Hsu and coauthors pose the general question after reporting observations in small bipartite scenarios. Their relabeled CHSH example on pages eleven and twelve establishes the property for that facet.",
+    "revision": "17b8a26acd62869b8a39bfd538e2f316a2247e04",
+    "sha256": "bdaa0d859a474189a3e1707b8488ebbd667fb6eb96025e4d82ec8db03d8eac9a"
+  },
+  "source_digest": "bdaa0d859a474189a3e1707b8488ebbd667fb6eb96025e4d82ec8db03d8eac9a",
+  "sources": {
+    "README.md": {
+      "sha256": "bdaa0d859a474189a3e1707b8488ebbd667fb6eb96025e4d82ec8db03d8eac9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (parties settings outcomes : ℕ), 2 ≤ parties → 0 < settings → 0 < outcomes →\n    let Event := (Fin parties → Fin settings) × (Fin parties → Fin outcomes)\n    let Table := Event → ℝ\n    let Response := Fin parties → Fin settings → Fin outcomes\n    let deterministic := fun (response : Response) (e : Event) =>\n      Finset.univ.prod fun i : Fin parties =>\n        if response i (e.1 i) = e.2 i then (1 : ℝ) else 0\n    let evaluate := fun (coefficients behavior : Table) =>\n      Finset.univ.sum fun e : Event => coefficients e * behavior e\n    let affineDimension := fun (points : Set Table) =>\n      Module.finrank ℝ\n        (Submodule.span ℝ {difference : Table |\n          ∃ p ∈ points, ∃ q ∈ points, difference = p - q})\n    let facet := fun (coefficients : Table) (bound : ℝ) =>\n      let vertices : Set Table := Set.range deterministic\n      let tight : Set Table := {p ∈ vertices | evaluate coefficients p = bound}\n      (∀ p ∈ vertices, evaluate coefficients p ≤ bound) ∧\n        tight.Nonempty ∧ affineDimension tight + 1 = affineDimension vertices\n    let invariant := fun (table : Table) =>\n      ∀ (permutation : Equiv.Perm (Fin parties)) (e : Event),\n        table ((fun i => e.1 (permutation i)), (fun i => e.2 (permutation i))) = table e\n    let equivalent := fun (coefficients : Table) (bound : ℝ)\n        (other : Table) (otherBound : ℝ) =>\n      ∃ (permutation : Equiv.Perm (Fin parties))\n        (inputLabels : Fin parties → Equiv.Perm (Fin settings))\n        (outputLabels : Fin parties → Fin settings → Equiv.Perm (Fin outcomes))\n        (scale : ℝ),\n        0 < scale ∧ ∀ response : Response,\n          evaluate other (deterministic response) - otherBound =\n            scale * (evaluate coefficients (fun e =>\n              deterministic response\n                ((fun i => inputLabels i (e.1 (permutation i))),\n                 (fun i => outputLabels i (e.1 (permutation i)) (e.2 (permutation i))))) - bound)\n    let quantum := fun (behavior : Table) =>\n      ∃ (d : ℕ) (state : Matrix (Fin parties → Fin d) (Fin parties → Fin d) ℂ)\n        (measurement : Fin parties → Fin settings → Fin outcomes → Matrix (Fin d) (Fin d) ℂ),\n        0 < d ∧\n          (∃ factor : Matrix (Fin parties → Fin d) (Fin parties → Fin d) ℂ,\n            state = factor.conjTranspose * factor) ∧\n          (Finset.univ.sum fun u : Fin parties → Fin d => state u u) = 1 ∧\n          (∀ i x a, ∃ factor : Matrix (Fin d) (Fin d) ℂ,\n            measurement i x a = factor.conjTranspose * factor) ∧\n          (∀ i x, (Finset.univ.sum fun a : Fin outcomes => measurement i x a) = 1) ∧\n          ∀ e : Event,\n            behavior e = Complex.re (Finset.univ.sum fun u : Fin parties → Fin d =>\n              Finset.univ.sum fun v : Fin parties → Fin d =>\n                state u v * Finset.univ.prod (fun i : Fin parties =>\n                  measurement i (e.1 i) (e.2 i) (v i) (u i)))\n    ∀ (coefficients : Table) (bound : ℝ), facet coefficients bound → invariant coefficients →\n      ∃ (other : Table) (otherBound : ℝ),\n        equivalent coefficients bound other otherBound ∧\n        ¬ invariant other ∧\n        ∀ behavior : Table, quantum behavior → invariant behavior →\n          evaluate other behavior ≤ otherBound\n",
+    "state": "preparing",
+    "target_digest": "09fc51f77705d903593d1fc5f3bd1db1f8b0eb306caab4948c6f9bffcdcfe069"
+  },
+  "target_id": "proposition"
+}
