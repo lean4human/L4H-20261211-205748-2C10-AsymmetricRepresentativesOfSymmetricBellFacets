@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205748-2C10-AsymmetricRepresentativesOfSymmetricBellFacets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite Bell scenario $(N,m,n)$ with $N\\ge 2$ parties, $m\\ge 1$ settings per party and $n\\ge 1$ outcomes per setting, consider a facet of the local Bell polytope that admits a fully party-permutation-invariant coefficient table. Must that facet have an equivalent representative $B_{\\gamma,c}(P)\\le 0$ whose coefficient table is asymmetric and that satisfies\n$$\nB_{\\gamma,c}(P)\\le 0\n\\quad\\text{for every fully party-permutation-invariant quantum correlation }P?\n$$\nThe representative must be chosen for the facet and must work for all such correlations together, over all finite local Hilbert-space dimensions. Equivalently, start with any symmetric representative of a facet and ask for one asymmetric representative in its equivalence class with that same property.",
+          "title": "Asymmetric representatives of symmetric Bell facets",
+          "value": "A violation of a representative with this property certifies that the observed correlation breaks party-permutation symmetry, independently of the local dimension. The question asks whether every eligible Bell facet has such a representative."
+        },
+        "zh": {
+          "statement": "任取有限贝尔场景 $(N,m,n)$，其中参与方数 $N\\ge 2$，每方的设置数 $m\\ge 1$，每个设置的结果数 $n\\ge 1$。任取局域贝尔多面体的一个余维一的面，且该面具有一个在所有参与方置换下不变的系数表示。它是否总有一个等价表示 $B_{\\gamma,c}(P)\\le 0$，其系数表非对称，并且满足\n$$\nB_{\\gamma,c}(P)\\le 0\n\\qquad\\text{对所有在参与方置换下不变的量子关联 }P?\n$$\n同一表示须同时适用于所有此类关联，局部希尔伯特空间维数为任意有限值。等价地，从该面的任一对称表示出发，问其等价类中是否存在满足上述条件的非对称表示。",
+          "title": "贝尔多面体对称面的非对称表示",
+          "value": "若观测关联违反了具有这一性质的表示，即可认证该关联破坏了参与方置换对称性，认证与局部维数无关。问题询问每个具有对称表示的贝尔多面体面是否都有这样的表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hsin-Yu Hsu",
+          "Gelo Noel M. Tabia",
+          "Kai-Siang Chen",
+          "Mu-En Liu",
+          "Tamás Vértesi",
+          "Nicolas Brunner",
+          "Yeong-Cherng Liang"
+        ],
+        "locator": "Section Eight, page twelve, right column, paragraph on fully device-independent witnesses for asymmetry.",
+        "path": "README.md",
+        "prior_credit": "Hsu and coauthors pose the general question after reporting observations in small bipartite scenarios. Their relabeled CHSH example on pages eleven and twelve establishes the property for that facet.",
+        "revision": "17b8a26acd62869b8a39bfd538e2f316a2247e04",
+        "sha256": "bdaa0d859a474189a3e1707b8488ebbd667fb6eb96025e4d82ec8db03d8eac9a"
+      },
+      "state": "preparing",
+      "target_digest": "09fc51f77705d903593d1fc5f3bd1db1f8b0eb306caab4948c6f9bffcdcfe069"
+    }
+  }
 }
